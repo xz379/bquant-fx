@@ -64,3 +64,20 @@ BQuant, as long as they are present before charting.
   vols, rates, equities, and CNH funding indicators in `fx_data.py`.
 - Add notebook widgets or scenario selectors in `01_fx_monitor_template.py`.
 - Add alert rules in `fx_monitor.py` after the core dashboard is stable.
+
+## Version 2: FX vs 10Y Yield Differential Dashboard
+
+`notebooks/01_fx_monitor_template.py` is now a self-contained BQuant/Jupyter
+template for an interactive Plotly dashboard. It does not import local `src`
+modules, includes fake sample data by default, and centralizes ticker mappings
+inside the notebook so it can be copied directly into BQuant.
+
+The dashboard compares one selected FX pair or DXY against a 10Y government
+bond yield differential. For normal pairs, the differential is base currency
+10Y yield minus quote currency 10Y yield, converted to basis points. For DXY,
+the differential is US 10Y minus a weighted developed-market 10Y proxy; this is
+an approximation and should be confirmed before production use.
+
+Before using live data, confirm the Bloomberg tickers in the mapping
+dictionaries and replace the TODO block in `get_bquant_data()` with BQL or
+Bloomberg data retrieval that returns `date`, `fx`, `base_10y`, and `quote_10y`.
